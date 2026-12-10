@@ -300,6 +300,43 @@
     dialog.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
+
+  // ── Intro curtain: shown once per tab session ─────────────────
+  if (root.classList.contains('intro')) {
+    try { sessionStorage.setItem('intro', '1'); } catch (e) {}
+    setTimeout(function () { root.classList.remove('intro'); }, 2200);
+  }
+
+  // ── Scroll-linked motion: statement words, growing reel, ghost text ─
+  var statement = document.querySelector('[data-statement]');
+  var reel = document.querySelector('[data-reel]');
+  var ghost = document.querySelector('[data-ghost]');
+  if (!reduceMotion && (statement || reel || ghost)) {
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    var pending = false;
+    var update = function () {
+      pending = false;
+      var vh = innerHeight;
+      if (statement) {
+        var r = statement.getBoundingClientRect();
+        // 0 when the section top enters the bottom of the screen, 1 when it reaches 25% from the top.
+        statement.style.setProperty('--sp', clamp((vh - r.top) / (vh * 0.75)).toFixed(3));
+      }
+      if (reel) {
+        var rr = reel.getBoundingClientRect();
+        reel.style.setProperty('--rp', clamp((vh - rr.top) / (vh * 0.9)).toFixed(3));
+      }
+      if (ghost) {
+        var g = ghost.parentElement.getBoundingClientRect();
+        ghost.style.setProperty('--gx', (-(vh - g.top) * 0.35).toFixed(1) + 'px');
+      }
+    };
+    var request = function () { if (!pending) { pending = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+
   // ── Reveal sections as they scroll in ────────────────────────
   var reveal = document.querySelectorAll('[data-reveal]');
   if (reduceMotion || !('IntersectionObserver' in window)) {

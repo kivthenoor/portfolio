@@ -30,6 +30,7 @@ return [
         'github'   => 'https://github.com/kivthenoor',
         'github_old' => 'https://github.com/kivfauzi',
         'email'    => '', // TODO: add a personal email if you want one on the site
+        'coffee'   => 'https://buymeacoffee.com/kiv_fauzi',
     ],
 
     // ── Numbers in the strip under the intro. Keep them verifiable. ─────
@@ -85,7 +86,13 @@ return [
                 ['label' => 'Releases and APK', 'url' => 'https://github.com/kivthenoor/sepangkita-releases'],
             ],
             'note'    => 'Source is private; not an official JPS app.',
-            'media'   => [], // TODO: add real screenshots to assets/media and list them here (same shape as TheNoor)
+            'media'   => [
+                'phone_image' => 'sepangkita-home.webp',
+                'shots' => [
+                    ['src' => 'sepangkita-home.webp', 'alt' => 'SepangKita home: Sepang is safe, 29 active stations, none needing attention, and a MET thunderstorm warning', 'caption' => 'Home: district status'],
+                    ['src' => 'sepangkita-cctv.webp', 'alt' => 'SepangKita Flood CCTV: live JPS camera images of rivers in Sepang', 'caption' => 'Live JPS flood cameras'],
+                ],
+            ],
         ],
         [
             'id'      => 'gocoffee',
@@ -115,9 +122,19 @@ return [
         ['name' => 'Attendance Kita', 'desc' => 'Staff clock-in and clock-out with geofenced sites, shifts, leave requests and CSV reports.', 'tags' => ['Android'], 'stack' => 'Kotlin · Compose · Hilt · Room · WorkManager'],
         ['name' => "Miso's Moonlight Garden", 'desc' => 'Guide Miso the ginger cat through a Malaysian garden maze at dusk. Drawn with Compose Canvas, no game engine.', 'tags' => ['Android'], 'stack' => 'Kotlin · Compose Canvas'],
         ['name' => 'Nextsix rebuild', 'desc' => 'Native Android rebuild of the property app I first built in React Native at The Next Six.', 'tags' => ['Android'], 'stack' => 'Kotlin · Jetpack Compose'],
+        ['name' => 'Anymeta website', 'desc' => 'Company website for Anymeta, a creative and marketing agency. Built while I was at Ocunapse; the live site may have changed since.', 'tags' => ['Web'], 'stack' => 'React.js · Node.js · Express.js', 'url' => 'https://anymeta-global.com'],
+        ['name' => 'Ocunapse website', 'desc' => "Website for Ocunapse, the software house I worked at in 2023. The live site may have changed since.", 'tags' => ['Web'], 'stack' => 'React.js · Node.js · Express.js', 'url' => 'https://www.ocunapse.com'],
         ['name' => 'SolatSDK',    'desc' => 'Swift package for prayer times, used by the TheNoor iOS app.', 'tags' => ['iOS'], 'stack' => 'Swift · Swift Package Manager'],
     ],
     'projects_note' => 'Most of these repos are private. Happy to share access or a demo on request.',
+
+    // Big words that slide in from the sides as you scroll (the statement under the intro).
+    'statement' => [
+        'left'  => 'Ideas',
+        'mid'   => ['that', 'end up'],
+        'right' => 'in your pocket',
+        'reel'  => ['video' => 'thenoor-ipad-mushaf.mp4', 'poster' => 'thenoor-ipad-mushaf.webp', 'alt' => 'TheNoor on iPad: two Mushaf pages side by side with English translation columns', 'caption' => 'TheNoor · two-page Mushaf on iPad'],
+    ],
 
     // ── Experience, newest first ─────────────────────────────────────────
     'experience' => [
@@ -132,7 +149,7 @@ return [
                       'Huawei builds with React Native CLI and HMS Core location, maps and push.',
                       'Over-the-air updates with Expo Updates and App Center.']],
         ['when' => 'Jan 2023 – Jun 2023', 'company' => 'Ocunapse', 'title' => 'Software Engineer',
-         'apps' => 'Qrunch, Aplicondo, company websites',
+         'apps' => 'Qrunch, Aplicondo, websites for Anymeta, Ocunapse and Aptrasco Global',
          'points' => ['Native Android apps, plus React.js websites with Node.js and Express backends.']],
         ['when' => 'Jul 2021 – Dec 2022', 'company' => 'MCM Bizporter', 'title' => 'Software Engineer',
          'apps' => "Uncle Don's and Uncle Don's Admin, Bizporter O2O customer and admin apps",

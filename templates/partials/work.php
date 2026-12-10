@@ -7,7 +7,8 @@ $steps = [
     'outcome'  => 'The outcome',
 ];
 ?>
-<section class="section" id="work" aria-labelledby="work-title">
+<section class="section section--work" id="work" aria-labelledby="work-title">
+  <div class="ghost" aria-hidden="true"><span data-ghost>Selected work · Selected work · Selected work</span></div>
   <div class="wrap">
     <header class="section__head">
       <p class="kicker">01 · Featured work</p>

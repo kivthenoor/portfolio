@@ -29,12 +29,24 @@ $marquee = array_merge(...array_values($site['skills']));
     </div>
 
     <div class="hero__device" data-device>
+      <div class="holo" aria-hidden="true">
+        <div class="holo__beam"></div>
+        <div class="holo__base"><i></i><i></i><i></i></div>
+        <span class="holo__tile t1"><svg viewBox="0 0 24 24"><path d="M12 3v3M5 12H2M22 12h-3M6 6l2 2M18 6l-2 2"/><circle cx="12" cy="13" r="4"/></svg></span>
+        <span class="holo__tile t2"><svg viewBox="0 0 24 24"><path d="M2 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 19c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M12 3l3 5h-6z"/></svg></span>
+        <span class="holo__tile t3"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg></span>
+        <span class="holo__tile t4"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+        <span class="holo__tile t5"><svg viewBox="0 0 24 24"><path d="M3 6c3-1.5 6-1.5 9 0v13c-3-1.5-6-1.5-9 0zM21 6c-3-1.5-6-1.5-9 0v13c3-1.5 6-1.5 9 0z"/></svg></span>
+      </div>
       <div class="phone" data-phone>
         <div class="phone__notch" aria-hidden="true"></div>
         <div class="phone__screen">
           <?php foreach ($apps as $i => $app): $m = $app['media'] ?? []; ?>
             <div class="screen screen--<?= e($app['accent']) ?><?= $i === 0 ? ' is-active' : '' ?>" data-screen="<?= e($app['id']) ?>">
-              <?php if (!empty($m['phone_video'])): ?>
+              <?php if (!empty($m['phone_image'])): ?>
+                <img class="screen__video" src="<?= e(asset('media/' . $m['phone_image'])) ?>" alt="" loading="lazy" decoding="async">
+                <span class="screen__badge">Real screenshot</span>
+              <?php elseif (!empty($m['phone_video'])): ?>
                 <video class="screen__video" muted loop playsinline preload="metadata" <?= $i === 0 ? 'autoplay' : '' ?>
                        poster="<?= e(asset('media/' . $m['phone_poster'])) ?>"
                        aria-label="Screen recording of <?= e($app['name']) ?>">
@@ -70,6 +82,8 @@ $marquee = array_merge(...array_values($site['skills']));
       <?php endforeach; ?>
     </ul>
   </div>
+
+  <a class="scroll-cue" href="#statement" aria-label="Scroll to the next section"><span>Scroll</span><i></i></a>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee__track">

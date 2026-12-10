@@ -8,6 +8,7 @@ $site = require __DIR__ . '/content/site.php';
 
 $sections = [
     'hero',
+    'statement',
     'work',
     'projects',
     'approach',

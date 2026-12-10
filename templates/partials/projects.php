@@ -10,7 +10,7 @@ arsort($tags);
   <div class="wrap">
     <header class="section__head">
       <p class="kicker">02 · More projects</p>
-      <h2 id="projects-title">Personal apps across five stacks</h2>
+      <h2 id="projects-title">More apps and websites I have built</h2>
       <p class="section__lede"><?= e($site['projects_note']) ?></p>
     </header>
 
@@ -26,7 +26,7 @@ arsort($tags);
       <?php foreach ($site['projects'] as $pr): ?>
         <li class="tile" data-tags="<?= e(implode(' ', array_map('slug', $pr['tags']))) ?>" data-tilt>
           <p class="tile__tags"><?= e(implode(' · ', $pr['tags'])) ?></p>
-          <h3 class="tile__name"><?= e($pr['name']) ?></h3>
+          <h3 class="tile__name"><?php if (!empty($pr['url']) && safe_url($pr['url'])): ?><a class="tile__link" href="<?= e(safe_url($pr['url'])) ?>" target="_blank" rel="noopener"><?= e($pr['name']) ?><span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a><?php else: ?><?= e($pr['name']) ?><?php endif; ?></h3>
           <p class="tile__desc"><?= e($pr['desc']) ?></p>
           <p class="tile__stack"><?= e($pr['stack']) ?></p>
         </li>

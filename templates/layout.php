@@ -38,10 +38,15 @@ $nav = [
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     } catch (e) {}
     document.documentElement.classList.add('js');
+    try {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm && !sessionStorage.getItem('intro')) document.documentElement.classList.add('intro');
+    } catch (e) {}
   })();
 </script>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><span class="curtain__name"><?= e($p['name']) ?></span><span class="curtain__role"><?= e($p['role']) ?></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><span data-progress></span></div>
 
@@ -78,7 +83,7 @@ $nav = [
 <footer class="footer">
   <div class="wrap footer__inner">
     <p>© <?= date('Y') ?> <?= e($p['name']) ?>. Built with PHP, HTML and CSS, no framework.</p>
-    <p><a href="#top">Back to top ↑</a></p>
+    <p class="footer__links"><?php if (!empty($site['contact']['coffee'])): ?><a href="<?= e(safe_url($site['contact']['coffee'])) ?>" target="_blank" rel="noopener">☕ Buy me a coffee<span class="sr-only"> (opens in a new tab)</span></a><?php endif; ?> <a href="#top">Back to top ↑</a></p>
   </div>
 </footer>
 
