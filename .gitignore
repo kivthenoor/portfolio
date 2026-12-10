@@ -1,0 +1,17 @@
+# Secrets and local settings: never commit these
+.env
+.env.*
+*.ftpconfig
+sftp-config.json
+.vscode/sftp.json
+deploy.config.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Local build output
+/build/
+/dist/

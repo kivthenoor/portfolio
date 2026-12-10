@@ -1,0 +1,20 @@
+# Apache / InfinityFree settings. The PHP built-in server ignores this file.
+DirectoryIndex index.php
+Options -Indexes
+
+# Send everyone to HTTPS (skipped on localhost).
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Hide repo and tooling files.
+RedirectMatch 404 /\.git
+RedirectMatch 404 /(README\.md|scripts/|\.github/)
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
