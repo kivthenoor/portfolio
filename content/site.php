@@ -34,10 +34,11 @@ return [
 
     // ── Numbers in the strip under the intro. Keep them verifiable. ─────
     'stats' => [
-        ['value' => '8 yrs', 'label' => 'building mobile apps, since 2018'],
-        ['value' => '1M+',  'label' => 'downloads of TheNoor on Google Play'],
-        ['value' => '670+', 'label' => 'commits as main author of TheNoor Android'],
-        ['value' => '16',   'label' => 'personal apps across five stacks'],
+        // count = the number the counter animates to; value is shown when animation is off.
+        ['value' => '8 yrs', 'count' => 8,   'suffix' => ' yrs', 'label' => 'building mobile apps, since 2018'],
+        ['value' => '1M+',   'count' => 1,   'suffix' => 'M+',   'label' => 'downloads of TheNoor on Google Play'],
+        ['value' => '670+',  'count' => 670, 'suffix' => '+',    'label' => 'commits as main author of TheNoor Android'],
+        ['value' => '16',    'count' => 16,  'suffix' => '',     'label' => 'personal apps across five stacks'],
     ],
 
     // ── Featured work: problem, role, one decision, outcome. ────────────
@@ -57,6 +58,17 @@ return [
                 ['label' => 'Google Play', 'url' => 'https://play.google.com/store/apps/details?id=com.thenoor.app'],
             ],
             'note'    => 'Company code is private.',
+            // Real recordings and screenshots. Paths are relative to assets/media/.
+            'media'   => [
+                'phone_video'  => 'thenoor-tajwid.mp4',
+                'phone_poster' => 'thenoor-tajwid-poster.webp',
+                'shots' => [
+                    ['src' => 'thenoor-tajwid-ikhfa.webp',    'alt' => "TheNoor on iPhone: the tajwid card for Ikhfa' Haqiqi, with the colour, harakat count and a Listen button", 'caption' => "Tajwid card: Ikhfa' Haqiqi"],
+                    ['src' => 'thenoor-tajwid-colours.webp',  'alt' => 'TheNoor on iPhone: the tajwid colour guide following the KDN guideline used in Malaysia', 'caption' => 'Colour guide (KDN)'],
+                    ['src' => 'thenoor-tajwid-madlazim.webp', 'alt' => 'TheNoor on iPhone: the tajwid card for Mad Lazim, stretched six harakat', 'caption' => 'Tajwid card: Mad Lazim'],
+                ],
+                'tablet' => ['video' => 'thenoor-ipad-mushaf.mp4', 'poster' => 'thenoor-ipad-mushaf.webp', 'caption' => 'Two-page Mushaf with translation columns on iPad', 'alt' => 'TheNoor on iPad: two Mushaf pages side by side with English translation columns on the outer edges'],
+            ],
         ],
         [
             'id'      => 'sepangkita',
@@ -73,6 +85,7 @@ return [
                 ['label' => 'Releases and APK', 'url' => 'https://github.com/kivthenoor/sepangkita-releases'],
             ],
             'note'    => 'Source is private; not an official JPS app.',
+            'media'   => [], // TODO: add real screenshots to assets/media and list them here (same shape as TheNoor)
         ],
         [
             'id'      => 'gocoffee',
@@ -87,6 +100,7 @@ return [
             'outcome' => 'A complete offline demo: 12 customer screens with vouchers and a three-tier rewards scheme, and a staff app with order queues, sold-out switches, daily sales, receipts and kitchen tickets. Pricing, rewards and receipts have unit tests; checkout has widget tests.',
             'links'   => [],
             'note'    => 'Private concept project; demo on request.',
+            'media'   => [], // TODO: add real screenshots to assets/media and list them here (same shape as TheNoor)
         ],
     ],
 

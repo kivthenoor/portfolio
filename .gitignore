@@ -15,3 +15,7 @@ Thumbs.db
 # Local build output
 /build/
 /dist/
+
+# Local helpers on Akif's Mac
+run-local.command
+/.tools/

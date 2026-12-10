@@ -17,9 +17,20 @@
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      syncToggleLabel();
+      function apply() {
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        syncToggleLabel();
+      }
+      if (!document.startViewTransition || reduceMotion) { apply(); return; }
+      // Circular reveal that grows from the toggle button.
+      var r = toggle.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.style.setProperty('--vt-x', x + 'px');
+      root.style.setProperty('--vt-y', y + 'px');
+      root.style.setProperty('--vt-r', radius + 'px');
+      document.startViewTransition(apply);
     });
   }
 
@@ -58,18 +69,35 @@
     var index = 0;
     var timer = null;
 
+    var pill = device.querySelector('.device-tabs__pill');
+    function movePill() {
+      if (!pill) return;
+      var b = buttons[index];
+      pill.style.setProperty('--pill-x', b.offsetLeft + 'px');
+      pill.style.setProperty('--pill-w', b.offsetWidth + 'px');
+    }
     function show(i) {
       index = (i + buttons.length) % buttons.length;
       var id = buttons[index].getAttribute('data-show');
       buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', n === index ? 'true' : 'false'); });
-      Array.prototype.forEach.call(screens, function (s) { s.classList.toggle('is-active', s.getAttribute('data-screen') === id); });
+      Array.prototype.forEach.call(screens, function (s) {
+        var on = s.getAttribute('data-screen') === id;
+        s.classList.toggle('is-active', on);
+        var v = s.querySelector('video');
+        if (v) { if (on && !reduceMotion) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); } }
+      });
+      movePill();
     }
+    window.addEventListener('resize', movePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+    movePill();
+    if (reduceMotion) Array.prototype.forEach.call(device.querySelectorAll('video'), function (v) { v.removeAttribute('autoplay'); v.pause(); });
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     buttons.forEach(function (b, n) {
       b.addEventListener('click', function () { stop(); show(n); });
     });
     if (!reduceMotion) {
-      timer = setInterval(function () { show(index + 1); }, 4200);
+      timer = setInterval(function () { show(index + 1); }, 6500);
       device.addEventListener('pointerenter', stop);
       device.addEventListener('focusin', stop);
     }
@@ -169,6 +197,107 @@
         tile.style.removeProperty('--ty');
       });
     });
+  }
+
+
+  // ── Scroll progress bar (fallback when CSS scroll timelines are missing) ─
+  var bar = document.querySelector('[data-progress]');
+  if (bar && !(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'))) {
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+        tick = false;
+      });
+    }, { passive: true });
+  }
+
+  // ── Count-up numbers when the stats scroll in ─────────────────
+  var counters = document.querySelectorAll('[data-count]');
+  if (!reduceMotion && 'IntersectionObserver' in window && counters.length) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target, end = +el.getAttribute('data-count'), suffix = el.getAttribute('data-suffix') || '';
+        var final = el.textContent, start = performance.now(), dur = 1400;
+        co.unobserve(el);
+        (function step(now) {
+          var t = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - t, 4);
+          el.textContent = Math.round(end * eased) + suffix;
+          if (t < 1) requestAnimationFrame(step); else el.textContent = final;
+        })(start);
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(counters, function (el) { co.observe(el); });
+  }
+
+  // ── Magnetic buttons and pointer spotlight (mouse only) ───────
+  if (finePointer && !reduceMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-magnetic]'), function (btn) {
+      btn.addEventListener('pointermove', function (ev) {
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', ((ev.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + 'px');
+        btn.style.setProperty('--my', ((ev.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px');
+      });
+      btn.addEventListener('pointerleave', function () { btn.style.removeProperty('--mx'); btn.style.removeProperty('--my'); });
+    });
+    document.addEventListener('pointermove', function (ev) {
+      var card = ev.target.closest && ev.target.closest('.tile, .principle');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--sx', (ev.clientX - r.left) + 'px');
+      card.style.setProperty('--sy', (ev.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  // ── Gallery: drag to scroll with the mouse; videos play only on screen ─
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gallery]'), function (track) {
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType !== 'mouse') return;
+      down = true; moved = false; startX = ev.clientX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (ev) {
+      if (!down) return;
+      var dx = ev.clientX - startX;
+      if (Math.abs(dx) > 4) { moved = true; track.classList.add('is-dragging'); }
+      track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', function () { down = false; track.classList.remove('is-dragging'); });
+    track.addEventListener('click', function (ev) { if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; } }, true);
+  });
+  var autoVideos = document.querySelectorAll('video[data-autoplay]');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(autoVideos, function (v) { vo.observe(v); });
+  } else {
+    Array.prototype.forEach.call(autoVideos, function (v) { v.controls = true; });
+  }
+
+  // ── Lightbox for screenshots ─────────────────────────────────
+  var dialog = document.querySelector('[data-lightbox-dialog]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    var img = dialog.querySelector('[data-lightbox-img]');
+    var cap = dialog.querySelector('[data-lightbox-caption]');
+    var opener = null;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lightbox]'), function (btn) {
+      btn.addEventListener('click', function () {
+        opener = btn;
+        img.src = btn.getAttribute('data-lightbox');
+        img.alt = btn.getAttribute('data-alt') || '';
+        cap.textContent = btn.getAttribute('data-caption') || '';
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', function (ev) { if (ev.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
   // ── Reveal sections as they scroll in ────────────────────────

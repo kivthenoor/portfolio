@@ -15,6 +15,22 @@ php -S localhost:8000
 
 Open http://localhost:8000. Edit a file, refresh the page and the change shows straight away.
 
+On a Mac without PHP, double-click `run-local.command` if you have it: it downloads a
+prebuilt PHP 8.4 from static-php.dev into `.tools/` (ignored by git) and starts the site.
+
+## Real screenshots and recordings
+
+Media lives in `assets/media/` and is listed per project under `media` in
+`content/site.php`:
+
+- `phone_video` / `phone_poster`: plays inside the phone at the top of the page.
+- `shots`: phone screenshots in the case-study gallery (tap to enlarge).
+- `tablet`: a tablet recording shown first in the gallery.
+
+A project with no `media` falls back to the drawing in
+`templates/partials/screen-<id>.php`. Keep screenshots around 540 px wide (WebP) and videos
+short, muted and under 1 MB.
+
 ## Change the content
 
 Everything you read on the page is in **`content/site.php`**: your intro, numbers, the three
@@ -35,7 +51,8 @@ templates/layout.php       <head>, top bar, footer
 templates/helpers.php      e() escaping, partial(), asset()
 templates/partials/        One file per section, plus the phone drawings
 assets/css/site.css        Styles, light and dark themes
-assets/js/site.js          Theme toggle, phone preview, case-study tabs, project filter
+assets/js/site.js          Theme reveal, phone preview, tabs, filter, gallery, lightbox, counters
+assets/media/              Real app screenshots and short screen recordings
 .htaccess                  HTTPS redirect and hides content/ and templates/ on Apache hosts
 scripts/check.sh           PHP syntax check and a full render test
 ```

@@ -53,6 +53,34 @@ $steps = [
               <button type="button" class="case__next" data-next>Next: <span data-next-label>My role</span> <span aria-hidden="true">→</span></button>
             </div>
           </div>
+
+          <?php $m = $f['media'] ?? []; if (!empty($m['shots']) || !empty($m['tablet'])): ?>
+            <div class="gallery" aria-label="<?= e($f['name']) ?> screens">
+              <div class="gallery__track" data-gallery tabindex="0" role="region" aria-label="<?= e($f['name']) ?> screens, scroll sideways">
+                <?php if (!empty($m['tablet'])): $t = $m['tablet']; ?>
+                  <figure class="shot shot--tablet">
+                    <div class="tablet">
+                      <video muted loop playsinline preload="none" data-autoplay
+                             poster="<?= e(asset('media/' . $t['poster'])) ?>" aria-label="<?= e($t['alt']) ?>">
+                        <source src="<?= e(asset('media/' . $t['video'])) ?>" type="video/mp4">
+                      </video>
+                    </div>
+                    <figcaption><?= e($t['caption']) ?></figcaption>
+                  </figure>
+                <?php endif; ?>
+                <?php foreach ($m['shots'] ?? [] as $shot): ?>
+                  <figure class="shot">
+                    <button type="button" class="shot__open" data-lightbox="<?= e(asset('media/' . $shot['src'])) ?>" data-caption="<?= e($shot['caption']) ?>" data-alt="<?= e($shot['alt']) ?>">
+                      <img src="<?= e(asset('media/' . $shot['src'])) ?>" alt="<?= e($shot['alt']) ?>" loading="lazy" decoding="async" width="540" height="1174">
+                      <span class="sr-only">Open larger</span>
+                    </button>
+                    <figcaption><?= e($shot['caption']) ?></figcaption>
+                  </figure>
+                <?php endforeach; ?>
+              </div>
+              <p class="gallery__hint" aria-hidden="true">Real screens from the app · tap a screen to enlarge</p>
+            </div>
+          <?php endif; ?>
         </article>
       <?php endforeach; ?>
     </div>

@@ -43,6 +43,7 @@ $nav = [
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
 
 <header class="topbar" data-topbar>
   <div class="topbar__inner">
@@ -67,6 +68,12 @@ $nav = [
 <main id="main">
 <?php foreach ($sections as $section) { partial($section, ['site' => $site]); } ?>
 </main>
+
+<dialog class="lightbox" data-lightbox-dialog aria-label="Enlarged screen">
+  <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
+  <img alt="" data-lightbox-img>
+  <p class="lightbox__caption" data-lightbox-caption></p>
+</dialog>
 
 <footer class="footer">
   <div class="wrap footer__inner">
