@@ -1,9 +1,23 @@
-name: Deploy to InfinityFree
+name: Check and deploy
 
-# Runs only when started by hand from the Actions tab.
-# Needs the repository secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD (see README).
+# Every push to main: check the PHP, then upload the changed files to InfinityFree over FTP.
+# Pull requests only run the check. You can also run it by hand from the Actions tab.
+#
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    ftpupload.net
+#   FTP_USERNAME  if0_43668277
+#   FTP_PASSWORD  the hosting account password from InfinityFree > FTP Details
+# Until FTP_PASSWORD exists, the deploy job is skipped and only the check runs.
+
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -12,20 +26,33 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
+          tools: none
       - run: ./scripts/check.sh
 
   deploy:
     needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://kivfauzi.freedev.app
+    env:
+      HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Upload over FTP to htdocs
+      - name: Skip when FTP secrets are not set yet
+        if: env.HAS_FTP != 'true'
+        run: echo "::notice::FTP_PASSWORD secret is missing, so nothing was uploaded. See README > Deploying."
+      - name: Upload changed files to htdocs
+        if: env.HAS_FTP == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
           server-dir: htdocs/
           exclude: |
             **/.git*
@@ -33,3 +60,10 @@ jobs:
             .github/**
             scripts/**
             README.md
+            run-local.command
+            .tools/**
+      - name: Check the live site answers
+        if: env.HAS_FTP == 'true'
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -L https://kivfauzi.freedev.app/ || true)
+          echo "Live site answered HTTP $code"
