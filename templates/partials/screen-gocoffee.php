@@ -1,3 +1,4 @@
+<?php defined('PORTFOLIO') || exit; ?>
 <div class="mock mock--coffee">
   <div class="mock__bar"><span>9:41</span><span>Pickup</span></div>
   <div class="coffee-hero"><b>Go Coffee</b><span>Ready in about 8 min</span></div>

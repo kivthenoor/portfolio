@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+defined('PORTFOLIO') || exit;
 /** @var array $site @var string[] $sections */
 $p = $site['person'];
 $title = $p['name'] . ' · ' . $p['role'];
@@ -29,21 +30,7 @@ $nav = [
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= e(asset('css/site.css')) ?>">
-<script>
-  // Set the theme before paint so the page never flashes the wrong colours.
-  (function () {
-    try {
-      var saved = localStorage.getItem('theme');
-      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    } catch (e) {}
-    document.documentElement.classList.add('js');
-    try {
-      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!calm && !sessionStorage.getItem('intro')) document.documentElement.classList.add('intro');
-    } catch (e) {}
-  })();
-</script>
+<script src="<?= e(asset('js/theme-init.js')) ?>"></script>
 </head>
 <body>
 <div class="curtain" aria-hidden="true"><span class="curtain__name"><?= e($p['name']) ?></span><span class="curtain__role"><?= e($p['role']) ?></span></div>

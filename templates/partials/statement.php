@@ -1,4 +1,5 @@
 <?php
+defined('PORTFOLIO') || exit;
 /** @var array $site */
 $st = $site['statement'];
 $r = $st['reel'];

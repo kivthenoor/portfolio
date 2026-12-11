@@ -1,4 +1,4 @@
-<?php /** @var array $site */ ?>
+<?php defined('PORTFOLIO') || exit; /** @var array $site */ ?>
 <section class="section section--tint" id="experience" aria-labelledby="experience-title">
   <div class="wrap">
     <header class="section__head">

@@ -1,3 +1,4 @@
+<?php defined('PORTFOLIO') || exit; ?>
 <div class="mock mock--noor">
   <div class="mock__bar"><span>9:41</span><span>Nilai</span></div>
   <div class="noor-card">

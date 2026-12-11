@@ -1,4 +1,5 @@
 <?php
+defined('PORTFOLIO') || exit;
 /** @var array $site */
 $c = $site['contact'];
 $links = array_filter([

@@ -96,6 +96,21 @@ Every animation is switched off when the visitor's system asks for reduced motio
 - Screen readers: real `alt` text on every screenshot; decorative layers are `aria-hidden`.
 - Layout: no sideways scrolling from 390 px phones up to wide desktops.
 
+### Security
+
+| Risk | What protects it |
+|---|---|
+| Cross-site scripting | Every value is escaped with `e()`; links must be http(s) (`safe_url()`); the site takes no input at all (no forms, no query parameters); a strict **Content Security Policy** allows only this site's own scripts (no inline scripts) |
+| Reading source or private files | `.htaccess` refuses every `.php` file except `index.php`, all dotfiles (`.git`, `.htaccess`), repo files (`*.md`, `*.yml`, `*.sh`, `*.json`) and backups or archives; `content/` and `templates/` deny all access; each include also stops itself unless loaded through `index.php`; folder listing is off |
+| Error messages leaking paths | PHP errors are logged, never shown, outside localhost |
+| Clickjacking | `X-Frame-Options: DENY` and CSP `frame-ancestors 'none'` |
+| Downgrade to HTTP | 301 redirect to HTTPS, HSTS for this host, CSP `upgrade-insecure-requests` |
+| Browser features | `Permissions-Policy` turns off camera, microphone, location, payment and USB; `Cross-Origin-Opener-Policy`, `nosniff`, a strict referrer policy; `X-Powered-By` removed |
+| Secrets in git | None in the repo or its history; the FTP password only lives in GitHub secrets |
+| CI supply chain | Third-party actions pinned to full commit SHAs, workflow token is read-only, pull requests never deploy |
+| FTP password on the wire | The deploy uses explicit FTP over TLS (`ftps`) |
+| Personal data in media | Screenshots are re-encoded with no EXIF; video metadata checked (no location or dates); a map screenshot showing the phone's location was left out on purpose |
+
 ---
 
 ## Run it on your computer

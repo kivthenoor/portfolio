@@ -1,3 +1,4 @@
+<?php defined('PORTFOLIO') || exit; ?>
 <div class="mock mock--river">
   <div class="mock__bar"><span>9:41</span><span>Sepang</span></div>
   <div class="river-status">

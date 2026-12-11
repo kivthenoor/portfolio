@@ -1,4 +1,4 @@
-<?php /** @var array $site */ $p = $site['person']; ?>
+<?php defined('PORTFOLIO') || exit; /** @var array $site */ $p = $site['person']; ?>
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap about">
     <header class="section__head">

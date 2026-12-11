@@ -1,4 +1,5 @@
 <?php
+defined('PORTFOLIO') || exit;
 /** @var array $site */
 $p = $site['person'];
 $c = $site['contact'];

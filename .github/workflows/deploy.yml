@@ -15,6 +15,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# The workflow only needs to read the repository.
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
@@ -23,8 +27,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           tools: none
@@ -40,18 +44,20 @@ jobs:
     env:
       HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Skip when FTP secrets are not set yet
         if: env.HAS_FTP != 'true'
         run: echo "::notice::FTP_PASSWORD secret is missing, so nothing was uploaded. See README > Deploying."
       - name: Upload changed files to htdocs
         if: env.HAS_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5 (pinned: this step sees the FTP password)
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          # Explicit FTP over TLS, so the password is encrypted on the way.
+          # ftpupload.net is the name InfinityFree's FTP certificate is issued for.
+          protocol: ftps
           port: 21
           server-dir: htdocs/
           exclude: |

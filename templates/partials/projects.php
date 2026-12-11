@@ -1,4 +1,5 @@
 <?php
+defined('PORTFOLIO') || exit;
 /** @var array $site */
 $tags = [];
 foreach ($site['projects'] as $pr) {
