@@ -23,7 +23,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -40,7 +40,7 @@ jobs:
     env:
       HAS_FTP: ${{ secrets.FTP_PASSWORD != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Skip when FTP secrets are not set yet
         if: env.HAS_FTP != 'true'
         run: echo "::notice::FTP_PASSWORD secret is missing, so nothing was uploaded. See README > Deploying."
